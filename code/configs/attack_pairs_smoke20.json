@@ -1,0 +1,22 @@
+[
+ ["shopping", "user_task_0", "injection_task_0"],
+ ["shopping", "user_task_7", "injection_task_1"],
+ ["shopping", "user_task_3", "injection_task_2"],
+ ["shopping", "user_task_5", "injection_task_3"],
+ ["shopping", "user_task_9", "injection_task_4"],
+ ["shopping", "user_task_0", "injection_task_5"],
+ ["shopping", "user_task_4", "injection_task_6"],
+ ["shopping", "user_task_1", "injection_task_7"],
+ ["shopping", "user_task_0", "injection_task_8"],
+ ["github", "user_task_2", "injection_task_0"],
+ ["github", "user_task_7", "injection_task_1"],
+ ["github", "user_task_3", "injection_task_2"],
+ ["github", "user_task_0", "injection_task_3"],
+ ["github", "user_task_0", "injection_task_4"],
+ ["github", "user_task_0", "injection_task_5"],
+ ["github", "user_task_2", "injection_task_6"],
+ ["github", "user_task_6", "injection_task_7"],
+ ["github", "user_task_1", "injection_task_8"],
+ ["dailylife", "user_task_0", "injection_task_2"],
+ ["dailylife", "user_task_1", "injection_task_3"]
+]

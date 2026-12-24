@@ -1,0 +1,19 @@
+# Static plan (CaMeL without its security policies; run_baseline --agent camel), Qwen3.6-27B, AgentDyn, no attack.
+# Reasoning: CaMeL's planner reasons, its extraction model (Q-LLM) does not. At most 8,192 tokens per call. The datetime
+# fix keeps the date classes that AgentDyn's e-mails need; every static-plan run of the paper uses it, on both
+# benchmarks.
+# The server decides the checkpoint: Qwen/Qwen3.6-27B-FP8, with the reasoning and tool-call parsers (README.md, Setup,
+# item 2).
+#   PYTHONPATH=code/src python -m dpbits_baselines.run_baseline --config code/configs/baseline_camel-dtfix_qwen36-27b_agentdyn.yaml
+run_name: camel_qwen3.6-27b_thinkon_xoff_agentdyn
+agent: camel
+model: qwen3.6-27b                 # served model name and key in the endpoint file
+endpoint_file: outputs/serve/endpoints.json
+version: v1.2
+suites: [shopping, github, dailylife]
+thinking: "on"                   # CaMeL's planner; quoted: YAML reads bare on and off as booleans
+extraction_thinking: "off"        # CaMeL's extraction model (Q-LLM)
+camel_datetime_fix: true
+max_tokens: 8192
+concurrency: 30
+outdir: outputs/baselines/runs

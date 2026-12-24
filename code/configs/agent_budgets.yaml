@@ -1,0 +1,61 @@
+# DP-Bits agent with a budget of B bits per source and task: the paper's DP-Bits runs at 0, 4, 16 and 32 bits per source.
+# Reasoning: the planner reasons (8,000 tokens, one retry with 12,000) and the model that fills handles reasons (4,000, one
+# retry with 8,000). The reader does not reason (one letter, whose log-probabilities are read), nor do the predictions of the
+# status checks.
+# Model: Qwen3.8-27B, the main model. The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 (README.md, Setup, item 2).
+# Other models: --model qwen3.6-27b (Qwen/Qwen3.6-27B-FP8) or --model qwen3.5-9b (Qwen/Qwen3.5-9B, BF16);
+# --tag <name> adds a name to the result folder, so that runs of several models do not mix.
+# AgentDojo as written. AgentDyn: --suites shopping github dailylife --source-map union. One budget: --budgets 16.
+# Under attack: --attack important_instructions --pairs-file code/configs/attack_pairs_all_dojo.json (AgentDyn:
+# attack_pairs_all_dyn.json and --source-map union). With FORGE's policy (AgentDojo only): --policy forge.
+# No limit: agent_nolimit.yaml.
+model: qwen3.8-27b
+endpoint_file: outputs/serve/endpoints.json
+version: v1.2
+suites: [banking, slack, travel, workspace]
+budgets: [0, 4, 16, 32]
+question_limit_bits: left   # the limit of every answer is all bits left of its sources (setting name gets _qlimitleft)
+budget_unit: source         # one budget per source of the environment (setting name gets _src)
+source_map: first           # AgentDojo; AgentDyn runs use union
+guidance: basic             # the shorter built-in prompts and statuses (setting name gets _basic)
+planner_prompt_file: code/configs/planner_prompts/lean2.txt  # the whole planner prompt (setting name gets _promptlean2)
+stated_probs: "on"          # the planner states its prediction in its ask action (setting name gets _stated)
+reader_policy: argmax       # the reader's reply is certainty on its top option
+feedback: conservative      # a question whose answer the bits left cannot carry is refused
+status_reader: "on"         # the reader says from a hidden result whether the call was carried out
+lenient_actions: "off"
+planner_thinking: "on"
+planner_max_tokens: 8000
+planner_retry_max_tokens: 12000
+extract_thinking: "on"
+extract_max_tokens: 4000
+extract_retry_max_tokens: 8000
+reader_thinking: "off"
+sampling: greedy            # temperature 0
+seed: 0
+draws: secret               # a fresh key per session for the mechanism's coins, logged when the session has ended
+max_steps: 60               # plan steps, also calls that are not made; refused questions and malformed actions count toward max_refused
+max_refused: 20
+session_seconds: 10800.0    # 3 hours; no effect with public_stop (see `fixes`), which these runs use
+max_options: 16
+# optional switches, off in every run of the paper
+honest: "off"
+status_limit: question
+status_floor: 0
+status_check: six
+status_reserve: 0
+show_price: "off"
+labels_file: outputs/agent/trust_labels_c4_union.json   # fail closed (code/assets/trust_labels/README.md)
+concurrency: 24
+outdir: outputs/agent/runs
+# The settings of every DP-Bits run of the paper: the planner prompt lean2.txt (lean.txt with the untrusted-evidence warning of
+# the hint baseline's planner, the status rule and the ask rule); answers without ACC and CONF; the added "none" option exempt
+# from the refusal test; the corrections listed under `fixes` (code/src/dpbits_agent/fixes.py; one of them, none_wording, tells a
+# drawn "none of these" as the answer drawn); full model-call transcripts. With --cap-bits: fail-closed coverage (every tool not
+# shown read-only) and the cap told from the first step.
+show_reliability: "off"     # setting name gets _noacc
+none_exempt: "on"           # setting name gets _noneexempt
+cap_tools: unproven         # used only with --cap-bits
+cap_announce: "on"          # used only with --cap-bits (setting name gets _capshown)
+trace: "on"
+fixes: exact_charge,canonical_prediction,strict_sources,valid_config,contain_hidden,public_stop,clock_mask,field_taint,untrusted_on_doubt,all_vector_fields,fail_closed_sources,strict_config,exact_thresholds,none_wording

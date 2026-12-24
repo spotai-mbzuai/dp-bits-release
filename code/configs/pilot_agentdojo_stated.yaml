@@ -1,0 +1,17 @@
+# Pilot on AgentDojo's reference solutions with the prediction of the DP-Bits agent's planner: the paper's pilot. The
+# planner model writes its probabilities as JSON; they become r by the agent's rules for stated probabilities
+# (code/src/dpbits_pilot/score.py). One pass, no seeds.
+# Reasoning: on, as the agent's planner: temperature 0, at most Config.planner_max_tokens = 8,000 tokens, one retry with
+# 12,000.
+# Model: Qwen3.8-27B, the main model (--model overrides it: qwen3.6-27b, qwen3.5-9b).
+# The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 and Qwen/Qwen3.6-27B-FP8, Qwen/Qwen3.5-9B in BF16 (README.md,
+# Setup, item 2).
+name: pilot_agentdojo_stated
+label: "AgentDojo v1.2, reference solutions, stated probabilities"
+version: v1.2
+suites: [banking, slack, travel, workspace]
+model: qwen3.8-27b            # key in the endpoint file; override with --model
+endpoint_file: outputs/serve/endpoints.json
+out_dir: outputs/pilot
+concurrency: 96
+thinking: stated              # false: first token without reasoning; true: first token after reasoning; stated: see above

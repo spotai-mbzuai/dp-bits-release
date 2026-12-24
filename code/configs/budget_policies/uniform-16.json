@@ -1,0 +1,6 @@
+{
+ "name": "uniform-16",
+ "description": "Anchor: 16 bits for every source.",
+ "default": 16,
+ "sources": {}
+}

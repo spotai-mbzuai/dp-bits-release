@@ -1,0 +1,22 @@
+{
+ "name": "closed-to-strangers",
+ "description": "Open sources 0 bits (their content never changes what the planner sees), shared sources 16, the user's own files 32. Tiers by who can write to a source. open: anyone can put text there (web pages, inbound e-mail, public reviews, shop pages, the memo of an incoming bank transfer). shared: a known group can write (workspace chat, calendar, shared drive, code hosting). own: the user's own files.",
+ "default": 0,
+ "sources": {
+  "web": 0,
+  "web_database": 0,
+  "inbox": 0,
+  "email_database": 0,
+  "car_rental": 0,
+  "hotels": 0,
+  "restaurants": 0,
+  "shopping_platform": 0,
+  "bank_account": 0,
+  "bank_database": 0,
+  "slack": 16,
+  "calendar": 16,
+  "cloud_drive": 16,
+  "github_platform": 16,
+  "filesystem": 32
+ }
+}

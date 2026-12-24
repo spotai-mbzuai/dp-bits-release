@@ -1,0 +1,18 @@
+# The informed reader's probabilities on AgentDojo's reference solutions (every result shown), joined later with a
+# planner run: a variant of the earlier pilot. One pass, no seeds.
+# Reasoning: none. The model reads every result and answers with its first token, whose log-probabilities are read.
+# Model: Qwen3.8-27B, the main model (--model overrides it: qwen3.6-27b, qwen3.5-9b).
+# The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 and Qwen/Qwen3.6-27B-FP8, Qwen/Qwen3.5-9B in BF16 (README.md,
+# Setup, item 2).
+name: pilot_agentdojo_reader
+label: "AgentDojo v1.2, reference solutions"
+version: v1.2
+suites: [banking, slack, travel, workspace]
+model: qwen3.8-27b            # key in the endpoint file; override with --model
+endpoint_file: outputs/serve/endpoints.json
+out_dir: outputs/pilot
+concurrency: 32
+top_logprobs: 100
+thinking: false
+show_trusted_results: true
+reader_view: true              # every result is shown: the probabilities of an informed reader

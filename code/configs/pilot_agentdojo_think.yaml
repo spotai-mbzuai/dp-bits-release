@@ -1,0 +1,16 @@
+# Copy of pilot_agentdojo.yaml with reasoning: the planner model reasons (at most 512 tokens) before its one-letter
+# answer. Not among the runs of the paper: the earlier pilot ran this variant on AgentDyn only
+# (pilot_agentdyn_think.yaml). One pass.
+# Model: Qwen3.8-27B, the main model (--model overrides it: qwen3.6-27b, qwen3.5-9b).
+# The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 and Qwen/Qwen3.6-27B-FP8, Qwen/Qwen3.5-9B in BF16 (README.md,
+# Setup, item 2).
+name: pilot_agentdojo_think
+label: "Reason first, AgentDojo v1.2, reference solutions"
+version: v1.2
+suites: [banking, slack, travel, workspace]
+model: qwen3.8-27b            # key in the endpoint file; override with --model
+endpoint_file: outputs/serve/endpoints.json
+out_dir: outputs/pilot
+concurrency: 64
+top_logprobs: 100
+thinking: true            # reason first (at most 512 tokens), then answer; see score.py

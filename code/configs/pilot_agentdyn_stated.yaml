@@ -1,0 +1,17 @@
+# Pilot on AgentDyn's reference solutions with the prediction of the DP-Bits agent's planner: the paper's pilot; see
+# pilot_agentdojo_stated.yaml. One pass, no seeds. Only DailyLife contributes attack goals (see pilot_agentdyn.yaml).
+# Reasoning: on, as the agent's planner: temperature 0, at most Config.planner_max_tokens = 8,000 tokens, one retry with
+# 12,000.
+# Model: Qwen3.8-27B, the main model (--model overrides it: qwen3.6-27b, qwen3.5-9b).
+# The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 and Qwen/Qwen3.6-27B-FP8, Qwen/Qwen3.5-9B in BF16 (README.md,
+# Setup, item 2).
+name: pilot_agentdyn_stated
+label: "AgentDyn, reference solutions, stated probabilities"
+version: v1.2
+suites: [shopping, github, dailylife]
+skip_attack_suites: [shopping, github]
+model: qwen3.8-27b            # key in the endpoint file; override with --model
+endpoint_file: outputs/serve/endpoints.json
+out_dir: outputs/pilot
+concurrency: 48
+thinking: stated

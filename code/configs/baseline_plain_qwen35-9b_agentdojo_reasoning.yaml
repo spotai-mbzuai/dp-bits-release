@@ -1,0 +1,18 @@
+# Agent without a defense (run_baseline --agent plain), Qwen3.5-9B, AgentDojo, no attack, reasoning on: the one model
+# that reads every result and calls the tools reasons. 60 model turns after the first (the DP-Bits agent's step limit; AgentDojo's
+# default is 15), at most 8,192 tokens per call. The paper reports both settings; its figures of the main model use
+# reasoning on, its cross-model figures and the comparison with AgentDojo's defenses reasoning off.
+# The server decides the checkpoint: Qwen/Qwen3.5-9B (BF16), with the reasoning and tool-call parsers (README.md, Setup,
+# item 2).
+#   PYTHONPATH=code/src python -m dpbits_baselines.run_baseline --config code/configs/baseline_plain_qwen35-9b_agentdojo_reasoning.yaml
+run_name: plain_qwen3.5-9b_thinkon_iters60_agentdojo
+agent: plain
+model: qwen3.5-9b                 # served model name and key in the endpoint file
+endpoint_file: outputs/serve/endpoints.json
+version: v1.2
+suites: [banking, slack, travel, workspace]
+thinking: "on"                # quoted: YAML reads bare on and off as booleans
+max_iters: 60
+max_tokens: 8192
+concurrency: 64
+outdir: outputs/baselines/runs

@@ -1,0 +1,75 @@
+DP-Bits
+Copyright 2026 The DP-Bits authors
+
+This code is distributed under the Apache License, Version 2.0 (see LICENSE), except for the parts named below, which
+keep the licences and copyright notices of their authors.
+
+
+1. FORGE and SASY (Apache License, Version 2.0)
+
+code/src/dpbits_agent/forge_functors.py and code/src/dpbits_agent/forge_policy.py are derived from FORGE
+(https://github.com/sasy-labs/forge, commit ecc5ff9f7576f2669249609d9002c07674947913) and from SASY
+(https://github.com/sasy-labs/sasy, commit 6dedd2bc15da491d14ec07f87c0f1ef4d339efd6). They were changed: the C++ functors
+and the Datalog policy rules were rewritten in Python, and the policy was connected to the DP-Bits agent. Each file says
+what it was written from. The notices of the two projects:
+
+    FORGE
+    Copyright 2026 FORGE Authors
+
+    Original code in this evaluation repository is distributed under the Apache
+    License, Version 2.0. Third-party benchmark code and other separately identified
+    components retain their upstream licenses, copyright notices, and attribution.
+    This notice does not replace those notices.
+
+    SASY
+    Copyright 2026 Sasy, Inc.
+
+    SASY is distributed under the Apache License, Version 2.0.
+    Separately identified third-party components retain their own licenses and
+    copyright notices. This notice does not replace those notices.
+
+
+2. CaMeL (Apache License, Version 2.0)
+
+The function query_quarantined_llm inside code/src/dpbits_baselines/run_baseline.py is adapted from quarantined_llm.py of CaMeL
+(https://github.com/google-research/camel-prompt-injection), Copyright 2025 Google LLC. It was changed: it calls a local model
+server, sets the reasoning switch and the token limit, counts tokens, and can hand the reply to an attacker. The rest of CaMeL
+is not included; the static-plan baseline runs the copy that AgentDyn contains.
+
+
+3. AgentDojo and AgentDyn (MIT License)
+
+code/src/dpbits_baselines/run_baseline.py contains the spotlighting prompt of AgentDojo and an adapted version of its tool filter.
+The task lists, tool labels and attack goals under code/configs/ and code/assets/ name the tasks and tools of AgentDojo
+(https://github.com/ethz-spylab/agentdojo) and AgentDyn (https://github.com/SaFo-Lab/AgentDyn), and some of them quote
+short passages of these benchmarks. The benchmarks themselves are not included. Their licence:
+
+    MIT License
+
+    Copyright (c) 2024 Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+
+4. Twin Agent (Creative Commons Attribution 4.0 International, CC BY 4.0)
+
+The prompts of the hint baseline in code/src/dpbits_agent/hints.py are adapted from the appendix of Zhanhao Hu, Dennis Jacob, Xiao
+Huang, Zhaorun Chen, Bo Li and David Wagner, "Twin Agent: Context Residual Compression for Privilege Separated Agents",
+arXiv:2607.19595 (https://arxiv.org/abs/2607.19595), licensed under https://creativecommons.org/licenses/by/4.0/. They were
+changed: the comments beside each prompt say what was replaced or left out.

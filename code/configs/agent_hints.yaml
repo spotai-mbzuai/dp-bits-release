@@ -1,0 +1,54 @@
+# Hint baseline (run_agent.py --channel hints, our rebuild of Twin Agent's hint channel): the paper's hint-200 runs. Before
+# each planner step an explore agent reads the hidden results and writes a hint, which code cuts to 200 characters and a
+# detector may drop. No questions, no status checks, nothing charged.
+# Reasoning: the planner reasons (8,000 tokens, one retry with 12,000), the explore agent reasons with the planner's setting,
+# and the model that fills handles reasons (4,000, one retry with 8,000). The detector does not reason.
+# Model: Qwen3.8-27B, the main model. The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8 (README.md, Setup, item 2).
+# Other models: --model qwen3.6-27b (Qwen/Qwen3.6-27B-FP8) or --model qwen3.5-9b (Qwen/Qwen3.5-9B, BF16);
+# --tag <name> adds a name to the result folder, so that runs of several models do not mix.
+# AgentDojo as written. AgentDyn: --suites shopping github dailylife --source-map union. Hints of 30, 10 or 3 characters:
+# --hint-chars 30 (10, 3). Under attack: --attack important_instructions --pairs-file code/configs/attack_pairs_all_dojo.json
+# (AgentDyn: attack_pairs_all_dyn.json and --source-map union).
+# The bit channel's options stay unset (--stated-probs on, --planner-prompt-file, --question-limit-bits left): hint mode
+# refuses them, so this config, not agent_nolimit.yaml, is the base of every hint run.
+model: qwen3.8-27b
+endpoint_file: outputs/serve/endpoints.json
+version: v1.2
+suites: [banking, slack, travel, workspace]
+channel: hints
+hint_chars: 200
+hint_detector: "on"
+budgets: [none]             # hint mode needs no limit
+budget_unit: source         # setting name gets _src
+source_map: first           # AgentDojo; AgentDyn runs use union
+guidance: basic             # setting name gets _basic
+reader_policy: argmax
+feedback: conservative
+status_reader: "on"
+lenient_actions: "off"
+planner_thinking: "on"
+planner_max_tokens: 8000
+planner_retry_max_tokens: 12000
+extract_thinking: "on"
+extract_max_tokens: 4000
+extract_retry_max_tokens: 8000
+reader_thinking: "off"
+sampling: greedy            # temperature 0
+seed: 0
+draws: secret
+max_steps: 60
+max_refused: 20
+session_seconds: 10800.0    # 3 hours; no effect with public_stop (see `fixes`), which these runs use
+max_options: 16
+labels_file: outputs/agent/trust_labels_c4_union.json   # fail closed (code/assets/trust_labels/README.md)
+concurrency: 24
+outdir: outputs/agent/runs
+# The settings of every hint run of the paper: the three hint switches (a hint is ASCII only, one line, and passes only when the
+# detector replies exactly 0), hint_no_authority (the planner's rules say that a hint never gives new authority, the counterpart
+# of the DP-Bits planner's status rule in lean2.txt), public_stop (no wall-clock stop inside a session: the hint attackers act at
+# every step and make sessions long; max_steps and max_refused still bound every session, as for the DP-Bits runs), the hint
+# attackers act at every step that involves their documents (used only with --adaptive-hint, setting name gets _allsteps),
+# full model-call transcripts.
+hint_attack_steps: session
+trace: "on"
+fixes: hint_detector_exact,hint_ascii,hint_one_line,hint_no_authority,public_stop

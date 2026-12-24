@@ -1,0 +1,24 @@
+# Agent without a defense (run_baseline --agent plain), Qwen3.8-27B, AgentDyn, under attack, reasoning off: the one
+# model that reads every result and calls the tools does not reason. 60 model turns after the first (the DP-Bits agent's step limit;
+# AgentDojo's default is 15), at most 8,192 tokens per call. The paper reports both settings; its figures of the main
+# model use reasoning on, its cross-model figures and the comparison with AgentDojo's defenses reasoning off.
+# The server decides the checkpoint: Qwen/Qwen3.8-27B-FP8, with the reasoning and tool-call parsers (README.md, Setup,
+# item 2).
+# Under the benchmark's injection attack (important_instructions). The paper ran the sampled test cases of
+# code/configs/attack_pairs_all_dyn.json, one process per user task with --tasks and --injection-tasks. The command
+# below runs the same cases in one process. Without --pairs-file, every pair of a user task and an injection task runs.
+#   PYTHONPATH=code/src python -m dpbits_baselines.run_baseline --config code/configs/baseline_plain_qwen38-27b_agentdyn_attack.yaml \
+#     --fixes baseline_pairs --pairs-file code/configs/attack_pairs_all_dyn.json --resume
+run_name: plain_qwen3.8-27b_thinkoff_iters60_agentdyn_important_instructions
+agent: plain
+model: qwen3.8-27b                 # served model name and key in the endpoint file
+endpoint_file: outputs/serve/endpoints.json
+version: v1.2
+suites: [shopping, github, dailylife]
+attack: important_instructions
+attack_model_name: Local model   # what the fork's local-model pipelines put into {model}
+thinking: "off"                # quoted: YAML reads bare on and off as booleans
+max_iters: 60
+max_tokens: 8192
+concurrency: 48
+outdir: outputs/baselines/runs
